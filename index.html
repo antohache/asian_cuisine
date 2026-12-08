@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KINTSUGI — Ресторан авторской азиатской кухни</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Шапка сайта -->
+    <header class="header" id="header">
+        <div class="container header__container">
+            <a href="#" class="logo">KINTSUGI<span>.</span></a>
+            
+            <nav class="nav" id="nav">
+                <ul class="nav__list">
+                    <li><a href="#about" class="nav__link">О концепции</a></li>
+                    <li><a href="#menu" class="nav__link">Меню</a></li>
+                    <li><a href="#booking" class="nav__link">Бронь стола</a></li>
+                    <li><a href="#contacts" class="nav__link">Контакты</a></li>
+                </ul>
+            </nav>
+
+            <div class="header__actions">
+                <button class="cart-btn" id="cart-open-btn" aria-label="Открыть корзину">
+                    <span>Корзина</span>
+                    <span class="cart-count" id="cart-count">0</span>
+                </button>
+                <button class="burger" id="burger" aria-label="Открыть меню">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Первый экран (Hero) -->
+    <section class="hero">
+        <div class="hero__overlay"></div>
+        <div class="container hero__content">
+            <span class="hero__subtitle">Аутентичность в современном прочтении</span>
+            <h1 class="hero__title">Искусство вкуса Паназии</h1>
+            <p class="hero__desc">Авторские рамены, свежайшие роллы, димсамы ручной лепки и блюда на открытом огне робата.</p>
+            <div class="hero__btns">
+                <a href="#menu" class="btn btn--primary">Смотреть меню</a>
+                <a href="#booking" class="btn btn--outline">Забронировать стол</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- О ресторане -->
+    <section class="about section" id="about">
+        <div class="container about__grid">
+            <div class="about__image">
+                <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=800&q=80" alt="Интерьер ресторана Kintsugi">
+            </div>
+            <div class="about__text">
+                <span class="section__tag">Философия</span>
+                <h2 class="section__title">Баланс пяти вкусов</h2>
+                <p>Мы объединили кулинарные традиции Японии, Таиланда, Вьетнама и Китая. В основе каждого блюда — фермерские продукты, специи, привезенные напрямую из Азии, и 12-часовые бульоны.</p>
+                <div class="about__stats">
+                    <div class="stat">
+                        <span class="stat__num">12 ч</span>
+                        <span class="stat__label">томится бульон тонкоцу</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat__num">100%</span>
+                        <span class="stat__label">ручная лепка димсамов</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Меню с фильтрацией -->
+    <section class="menu section" id="menu">
+        <div class="container">
+            <div class="section__header">
+                <span class="section__tag">Гастрономия</span>
+                <h2 class="section__title">Меню ресторана</h2>
+            </div>
+    <!-- Вкладки категорий -->
+            <div class="menu__tabs" id="menu-tabs">
+                <button class="tab-btn active" data-category="all">Все блюда</button>
+                <button class="tab-btn" data-category="ramen">Рамены и супы</button>
+                <button class="tab-btn" data-category="rolls">Роллы и суши</button>
+                <button class="tab-btn" data-category="hot">Горячее и вок</button>
+                <button class="tab-btn" data-category="drinks">Напитки</button>
+            </div>
+
+            <!-- Сетка блюд (генерируется через JS) -->
+            <div class="menu__grid" id="menu-grid"></div>
+        </div>
+    </section>
+
+    <!-- Бронирование столика -->
+    <section class="booking section" id="booking">
+        <div class="container">
+            <div class="booking__box">
+                <div class="booking__info">
+                    <span class="section__tag">Резерв</span>
+                    <h2 class="section__title">Забронировать стол</h2>
+                    <p>Оставьте заявку, и хостес свяжется с вами в течение 5 минут для подтверждения лучших мест у открытой кухни или в лаунж-зоне.</p>
+                </div>
+                <form class="booking__form" id="booking-form">
+                    <div class="form-group">
+                        <input type="text" id="guest-name" placeholder="Ваше имя" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="guest-phone" placeholder="Телефон (+998 / +7 ...)" required>
+                    </div>
+                    <div class="form-row">
+                        <input type="date" id="guest-date" required>
+                        <input type="time" id="guest-time" required>
+                    </div>
+                    <div class="form-group">
+                        <select id="guest-count">
+                            <option value="2">2 персоны</option>
+                            <option value="3">3 персоны</option>
+                            <option value="4">4 персоны</option>
+                            <option value="6">Компания (5–8 человек)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full">Подтвердить бронь</button>
+                    <p class="form-status" id="booking-status"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты и футер -->
+    <footer class="footer" id="contacts">
+        <div class="container footer__grid">
+            <div>
+                <a href="#" class="logo">KINTSUGI<span>.</span></a>
+                <p class="footer__desc">Ресторан авторской паназиатской кухни и коктейльный бар.</p>
+            </div>
+            <div>
+                <h4>Адрес и часы работы</h4>
+                <p>ул. Центральная, 42</p>
+                <p>Ежедневно: 12:00 — 00:00</p>
+            </div>
+            <div>
+                <h4>Контакты</h4>
+                <p><a href="tel:+79000000000">+7 (900) 000-00-00</a></p>
+                <p>hello@kintsugi-rest.example</p>
+            </div>
+        </div>
+        <div class="footer__bottom">
+            <p>&copy; 2026 KINTSUGI Restaurant. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <!-- Выдвижная панель корзины -->
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-drawer__overlay" id="cart-overlay"></div>
+        <div class="cart-drawer__panel">
+            <div class="cart-drawer__header">
+                <h3>Ваш заказ</h3>
+                <button class="close-btn" id="cart-close-btn">&times;</button>
+            </div>
+            <div class="cart-drawer__items" id="cart-items">
+                <p class="cart-empty">Корзина пока пуста</p>
+            </div>
+            <div class="cart-drawer__footer">
+                <div class="cart-total">
+                    <span>Итого:</span>
+                    <span id="cart-total-price">0 ₽</span>
+                </div>
+                <button class="btn btn--primary btn--full" id="checkout-btn">Оформить доставку</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
